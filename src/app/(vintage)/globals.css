@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-red: #8b0000;
+  --color-brand-brown: #3e2723;
+  --color-vintage-paper: #c2a385;
+  --color-vintage-paper-light: #d2b48c;
+  
+  --font-sans: var(--font-lora);
+  --font-serif: var(--font-playfair);
+
+  --animate-reveal-up: reveal-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-reveal-down: reveal-down 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes reveal-down {
+    from {
+      opacity: 0;
+      transform: translateY(-40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+:root {
+  --background: #c2a385;
+  --foreground: #1a110b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #c2a385;
+    --foreground: #1a110b;
+  }
+}
+
+.bg-clean-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.torn-paper {
+  position: relative;
+  z-index: 1;
+}
+
+.torn-bg {
+  position: absolute;
+  inset: -4px;
+  background-color: var(--color-vintage-paper-light);
+  z-index: -1;
+  filter: url(#torn-edge);
+  box-shadow: inset 0 0 20px rgba(60,40,20,0.2), 4px 4px 15px rgba(0,0,0,0.3);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-brand-red selection:text-background;
+  }
+}
