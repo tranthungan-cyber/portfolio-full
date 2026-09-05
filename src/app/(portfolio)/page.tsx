@@ -3,18 +3,24 @@ import Link from "next/link";
 import Image from "next/image";
 
 export default function PortfolioPage() {
-  const projects = [
+ const projects = [
+    {
+      title: "Báo cáo Phân tích doanh nghiệp",
+      desc: "Tổng hợp 8 báo cáo phân tích tài chính, định giá và đánh giá triển vọng kinh doanh các doanh nghiệp niêm yết.",
+      link: "/bao-cao-doanh-nghiep",
+      isHighlight: true
+    },
     {
       title: "Series Làm giàu kiểu Cụ Hồ",
       desc: "Landing Page tương tác phong cách Editorial Vintage phân tích tư tưởng lịch sử.",
       link: "/lam-giau-kieu-cu-ho",
-      isHighlight: true
+      isHighlight: false
     },
     {
       title: "Xây dựng Dashboard phân tích hoạt động kinh doanh trên nền tảng Power BI",
-      desc: "Phân tích hệ thống 8,000 giao dịch bằng Python & Power BI để tìm kiếm cơ hội tăng trưởng doanh thu",
+      desc: "Phân tích hệ thống 8,000 giao dịch bằng Python & Power BI để tìm kiếm cơ hội tăng trưởng doanh nghiệp",
       link: "/sales-analytics",
-      isHighlight: true
+      isHighlight: false
     }
   ];
 
